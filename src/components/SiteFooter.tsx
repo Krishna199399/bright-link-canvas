@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-background pt-20">
+    <footer className="relative bg-background pt-20 -mt-40">
       <div className="mx-auto max-w-[1600px] px-6 md:px-12">
         <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           {/* LEFT: info columns */}
