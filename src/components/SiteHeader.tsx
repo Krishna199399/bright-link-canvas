@@ -12,7 +12,7 @@ export function SiteHeader() {
   }, []);
 
   const links: { to: string; label: string; hash?: string }[] = [
-    { to: "/", label: "Agency", hash: "agency" },
+    { to: "/agency", label: "Agency" },
     { to: "/solutions", label: "Solution" },
     { to: "/", label: "Work", hash: "work" },
     { to: "/", label: "Connect", hash: "connect" },
