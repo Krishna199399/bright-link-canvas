@@ -47,7 +47,7 @@ export function SiteFooter() {
           {/* RIGHT: red CTA card */}
           <a
             href="#contact"
-            className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-primary p-10 text-primary-foreground shadow-[var(--shadow-red)] transition-transform hover:scale-[1.01]"
+            className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-primary p-10 text-primary-foreground shadow-[var(--shadow-red)] transition-transform hover:scale-[1.01] lg:-mt-40 lg:mb-4"
           >
             {/* Decorative rings */}
             <div className="pointer-events-none absolute -bottom-32 -right-32 h-[420px] w-[420px] rounded-full border border-primary-foreground/20" />
