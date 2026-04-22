@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-background pt-20">
+    <footer className="relative bg-background pt-20">
       <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
           {/* LEFT: info columns */}
           <div className="grid gap-12 sm:grid-cols-3">
             {/* Brand + address */}
@@ -47,7 +47,7 @@ export function SiteFooter() {
           {/* RIGHT: red CTA card */}
           <a
             href="#contact"
-            className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-primary p-10 text-primary-foreground shadow-[var(--shadow-red)] transition-transform hover:scale-[1.01]"
+            className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-primary p-10 text-primary-foreground shadow-[var(--shadow-red)] transition-transform hover:scale-[1.01] lg:-mt-40 lg:mb-4"
           >
             {/* Decorative rings */}
             <div className="pointer-events-none absolute -bottom-32 -right-32 h-[420px] w-[420px] rounded-full border border-primary-foreground/20" />
