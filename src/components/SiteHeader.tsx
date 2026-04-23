@@ -15,7 +15,7 @@ export function SiteHeader() {
     { to: "/agency", label: "Agency" },
     { to: "/solutions", label: "Solution" },
     { to: "/work", label: "Work" },
-    { to: "/", label: "Connect", hash: "connect" },
+    { to: "/connect", label: "Connect" },
     { to: "/", label: "Contact", hash: "contact" },
   ];
 
