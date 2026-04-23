@@ -55,8 +55,7 @@ export function SiteHeader() {
           </div>
         </button>
         <Link
-          to="/"
-          hash="contact"
+          to="/contact"
           className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105 md:inline-flex"
         >
           Let's talk →
