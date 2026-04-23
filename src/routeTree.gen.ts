@@ -15,6 +15,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as AgencyRouteImport } from './routes/agency'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SolutionsDigitalMarketingRouteImport } from './routes/solutions.digital-marketing'
+import { Route as SolutionsBrandingRouteImport } from './routes/solutions.branding'
 
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
@@ -46,22 +48,37 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolutionsDigitalMarketingRoute =
+  SolutionsDigitalMarketingRouteImport.update({
+    id: '/digital-marketing',
+    path: '/digital-marketing',
+    getParentRoute: () => SolutionsRoute,
+  } as any)
+const SolutionsBrandingRoute = SolutionsBrandingRouteImport.update({
+  id: '/branding',
+  path: '/branding',
+  getParentRoute: () => SolutionsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agency': typeof AgencyRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
-  '/solutions': typeof SolutionsRoute
+  '/solutions': typeof SolutionsRouteWithChildren
   '/work': typeof WorkRoute
+  '/solutions/branding': typeof SolutionsBrandingRoute
+  '/solutions/digital-marketing': typeof SolutionsDigitalMarketingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agency': typeof AgencyRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
-  '/solutions': typeof SolutionsRoute
+  '/solutions': typeof SolutionsRouteWithChildren
   '/work': typeof WorkRoute
+  '/solutions/branding': typeof SolutionsBrandingRoute
+  '/solutions/digital-marketing': typeof SolutionsDigitalMarketingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,14 +86,32 @@ export interface FileRoutesById {
   '/agency': typeof AgencyRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
-  '/solutions': typeof SolutionsRoute
+  '/solutions': typeof SolutionsRouteWithChildren
   '/work': typeof WorkRoute
+  '/solutions/branding': typeof SolutionsBrandingRoute
+  '/solutions/digital-marketing': typeof SolutionsDigitalMarketingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/agency' | '/connect' | '/contact' | '/solutions' | '/work'
+  fullPaths:
+    | '/'
+    | '/agency'
+    | '/connect'
+    | '/contact'
+    | '/solutions'
+    | '/work'
+    | '/solutions/branding'
+    | '/solutions/digital-marketing'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/agency' | '/connect' | '/contact' | '/solutions' | '/work'
+  to:
+    | '/'
+    | '/agency'
+    | '/connect'
+    | '/contact'
+    | '/solutions'
+    | '/work'
+    | '/solutions/branding'
+    | '/solutions/digital-marketing'
   id:
     | '__root__'
     | '/'
@@ -85,6 +120,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/solutions'
     | '/work'
+    | '/solutions/branding'
+    | '/solutions/digital-marketing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -92,7 +129,7 @@ export interface RootRouteChildren {
   AgencyRoute: typeof AgencyRoute
   ConnectRoute: typeof ConnectRoute
   ContactRoute: typeof ContactRoute
-  SolutionsRoute: typeof SolutionsRoute
+  SolutionsRoute: typeof SolutionsRouteWithChildren
   WorkRoute: typeof WorkRoute
 }
 
@@ -140,15 +177,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solutions/digital-marketing': {
+      id: '/solutions/digital-marketing'
+      path: '/digital-marketing'
+      fullPath: '/solutions/digital-marketing'
+      preLoaderRoute: typeof SolutionsDigitalMarketingRouteImport
+      parentRoute: typeof SolutionsRoute
+    }
+    '/solutions/branding': {
+      id: '/solutions/branding'
+      path: '/branding'
+      fullPath: '/solutions/branding'
+      preLoaderRoute: typeof SolutionsBrandingRouteImport
+      parentRoute: typeof SolutionsRoute
+    }
   }
 }
+
+interface SolutionsRouteChildren {
+  SolutionsBrandingRoute: typeof SolutionsBrandingRoute
+  SolutionsDigitalMarketingRoute: typeof SolutionsDigitalMarketingRoute
+}
+
+const SolutionsRouteChildren: SolutionsRouteChildren = {
+  SolutionsBrandingRoute: SolutionsBrandingRoute,
+  SolutionsDigitalMarketingRoute: SolutionsDigitalMarketingRoute,
+}
+
+const SolutionsRouteWithChildren = SolutionsRoute._addFileChildren(
+  SolutionsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgencyRoute: AgencyRoute,
   ConnectRoute: ConnectRoute,
   ContactRoute: ContactRoute,
-  SolutionsRoute: SolutionsRoute,
+  SolutionsRoute: SolutionsRouteWithChildren,
   WorkRoute: WorkRoute,
 }
 export const routeTree = rootRouteImport
