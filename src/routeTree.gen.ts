@@ -50,14 +50,14 @@ const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
 } as any)
 const SolutionsDigitalMarketingRoute =
   SolutionsDigitalMarketingRouteImport.update({
-    id: '/digital-marketing',
-    path: '/digital-marketing',
-    getParentRoute: () => SolutionsRoute,
+    id: '/solutions/digital-marketing',
+    path: '/solutions/digital-marketing',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const SolutionsBrandingRoute = SolutionsBrandingRouteImport.update({
-  id: '/branding',
-  path: '/branding',
-  getParentRoute: () => SolutionsRoute,
+  id: '/solutions/branding',
+  path: '/solutions/branding',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -130,6 +130,8 @@ export interface RootRouteChildren {
   ConnectRoute: typeof ConnectRoute
   ContactRoute: typeof ContactRoute
   WorkRoute: typeof WorkRoute
+  SolutionsBrandingRoute: typeof SolutionsBrandingRoute
+  SolutionsDigitalMarketingRoute: typeof SolutionsDigitalMarketingRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
 }
 
@@ -179,17 +181,17 @@ declare module '@tanstack/react-router' {
     }
     '/solutions/digital-marketing': {
       id: '/solutions/digital-marketing'
-      path: '/digital-marketing'
+      path: '/solutions/digital-marketing'
       fullPath: '/solutions/digital-marketing'
       preLoaderRoute: typeof SolutionsDigitalMarketingRouteImport
-      parentRoute: typeof SolutionsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/solutions/branding': {
       id: '/solutions/branding'
-      path: '/branding'
+      path: '/solutions/branding'
       fullPath: '/solutions/branding'
       preLoaderRoute: typeof SolutionsBrandingRouteImport
-      parentRoute: typeof SolutionsRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -200,6 +202,8 @@ const rootRouteChildren: RootRouteChildren = {
   ConnectRoute: ConnectRoute,
   ContactRoute: ContactRoute,
   WorkRoute: WorkRoute,
+  SolutionsBrandingRoute: SolutionsBrandingRoute,
+  SolutionsDigitalMarketingRoute: SolutionsDigitalMarketingRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
 }
 export const routeTree = rootRouteImport
