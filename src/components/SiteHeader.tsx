@@ -14,7 +14,7 @@ export function SiteHeader() {
   const links: { to: string; label: string; hash?: string }[] = [
     { to: "/agency", label: "Agency" },
     { to: "/solutions", label: "Solution" },
-    { to: "/", label: "Work", hash: "work" },
+    { to: "/work", label: "Work" },
     { to: "/", label: "Connect", hash: "connect" },
     { to: "/", label: "Contact", hash: "contact" },
   ];
